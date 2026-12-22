@@ -262,35 +262,51 @@ macro_rules! rgb_accessors {
 
 pixel_format!(
     /// Luminância de 8 bits.
-    L8, u8, 1
+    L8,
+    u8,
+    1
 );
 pixel_format!(
     /// Luminância + alpha, 8 bits por canal. Memória: `[L, A]`.
-    La8, u8, 2
+    La8,
+    u8,
+    2
 );
 pixel_format!(
     /// RGB de 8 bits por canal. Memória: `[R, G, B]`.
-    Rgb8, u8, 3
+    Rgb8,
+    u8,
+    3
 );
 pixel_format!(
     /// RGBA de 8 bits por canal. Memória: `[R, G, B, A]`.
-    Rgba8, u8, 4
+    Rgba8,
+    u8,
+    4
 );
 pixel_format!(
     /// BGR de 8 bits por canal. Memória: `[B, G, R]`.
-    Bgr8, u8, 3
+    Bgr8,
+    u8,
+    3
 );
 pixel_format!(
     /// Luminância de 16 bits.
-    L16, u16, 1
+    L16,
+    u16,
+    1
 );
 pixel_format!(
     /// Luminância em `f32`, faixa nominal `0.0..=1.0`.
-    LF32, f32, 1
+    LF32,
+    f32,
+    1
 );
 pixel_format!(
     /// RGB em `f32` por canal, faixa nominal `0.0..=1.0`. Memória: `[R, G, B]`.
-    RgbF32, f32, 3
+    RgbF32,
+    f32,
+    3
 );
 
 pixel_format!(
@@ -298,26 +314,34 @@ pixel_format!(
     ///
     /// Matiz em `0..180` (graus divididos por 2, para caber em um byte);
     /// saturação e valor em `0..=255`.
-    Hsv8, u8, 3
+    Hsv8,
+    u8,
+    3
 );
 pixel_format!(
     /// HSL de 8 bits por canal. Memória: `[H, S, L]`.
     ///
     /// Matiz em `0..180` (graus divididos por 2); saturação e luminosidade
     /// em `0..=255`.
-    Hsl8, u8, 3
+    Hsl8,
+    u8,
+    3
 );
 pixel_format!(
     /// HSV em `f32` por canal. Memória: `[H, S, V]`.
     ///
     /// Matiz em graus, `0.0..360.0`; saturação e valor em `0.0..=1.0`.
-    HsvF32, f32, 3
+    HsvF32,
+    f32,
+    3
 );
 pixel_format!(
     /// HSL em `f32` por canal. Memória: `[H, S, L]`.
     ///
     /// Matiz em graus, `0.0..360.0`; saturação e luminosidade em `0.0..=1.0`.
-    HslF32, f32, 3
+    HslF32,
+    f32,
+    3
 );
 
 macro_rules! hue_accessors {
