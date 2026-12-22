@@ -1,0 +1,50 @@
+---
+title: Suavização gaussiana
+---
+
+import CodeBlock from '@theme/CodeBlock';
+import Example from '!!raw-loader!@site/../examples/gaussian_blur.rs';
+
+# Suavização gaussiana
+
+Trocar cada pixel por uma média da vizinhança, com mais peso para os vizinhos próximos, reduz ruído. É o passo que costuma vir antes de um detector de bordas. `perceptor::imgproc::blur` tem a função; `GaussianBlurPlugin` a coloca no pipeline.
+
+<CodeBlock language="rust" title="examples/gaussian_blur.rs">{Example}</CodeBlock>
+
+```bash
+cargo run --example gaussian_blur
+```
+
+## Os dois kernels
+
+| Função | Pesos | Quando usar |
+|---|---|---|
+| `gaussian_kernel(side, sigma)` | a curva `exp(−i² / 2σ²)` amostrada e normalizada | quando o `σ` importa |
+| `binomial_kernel(side)` | uma linha do triângulo de Pascal; lado 3 é `[1, 2, 1] / 4` | blur leve e fixo, com pesos exatos |
+
+`σ` é em pixels e controla quanto a imagem borra. O lado só decide onde a curva é cortada: com `side ≥ 6σ + 1` o corte não aparece. Lado par ou zero e `σ` não positivo dão `InvalidParameter`.
+
+`gaussian_blur` devolve o mesmo formato da entrada. Para outra saída, para o kernel binomial ou para reaproveitar o buffer, passe o kernel ao [filtro separável](./filtro-separavel.mdx).
+
+## No pipeline
+
+```rust
+let pipeline = Pipeline::builder()
+    .add_plugin(GaussianBlurPlugin::default()) // Stage::PreProcess
+    .add_plugin(FiltersPlugin::all())          // Stage::Process
+    .build()?;
+```
+
+O plugin suaviza frames `Rgb8` e `L8`, no próprio formato, e marca cada um com `GaussianTag`. `default()` usa o kernel 3×3 clássico; `GaussianBlurPlugin::new(side, sigma)?` escolhe outro. A borda é `Reflect101` e o buffer intermediário é reaproveitado entre frames.
+
+## Limites
+
+- O blur também amolece as bordas verdadeiras: quanto maior o `σ`, menos detalhe sobra.
+- `σ` é o mesmo nos dois eixos em `gaussian_kernel`. Para valores diferentes, monte um `SeparableKernel` com a linha de um e a coluna de outro.
+
+## Verificado
+
+- Pesos iguais aos de `cv2.getGaussianKernel` e resultado igual ao de `cv2.GaussianBlur` (OpenCV 5.1.0), com diferença menor que 0,001 em uma imagem 6×5.
+- Imagem uniforme sai igual, para lados, `σ` e níveis aleatórios (proptest); a saída nunca passa dos extremos da entrada.
+- Em ruído independente, a variância cai para cerca de 14%, o valor que os pesos preveem.
+- Em um degrau com ruído, blur → escala de cinza → Sobel reduz a resposta falsa em mais de 40% e mantém o degrau.

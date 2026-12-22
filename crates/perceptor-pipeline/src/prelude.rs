@@ -17,7 +17,9 @@ pub use crate::{
 pub use crate::metrics::PipelineMetrics;
 
 // Plugins prontos para uso
-pub use crate::plugins::{filters::FiltersPlugin, io::IoPlugin, ml::MlPlugin};
+pub use crate::plugins::{
+    filters::gaussian::GaussianBlurPlugin, filters::FiltersPlugin, io::IoPlugin, ml::MlPlugin,
+};
 
 // Re-exports de crates externas frequentemente necessários
 pub use bevy_ecs::prelude::{

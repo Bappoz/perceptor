@@ -93,7 +93,7 @@ Conversões de cor, threshold, LUT, histograma, aritmética.
 Convolução, blur, gradientes, bordas, morfologia.
 
 - [ ] #11 feat: SobelMap como output padrão — copiar magnitude para Frame.data
-- [ ] #15 feat: GaussianBlurPlugin — kernel 3×3 para redução de ruído
+- [x] #15 feat: GaussianBlurPlugin — kernel 3×3 para redução de ruído
 - [x] #59 feat(imgproc): convolução 2D genérica com BorderMode
 - [x] #60 feat(imgproc): filtro separável (linha/coluna) com buffer intermediário reutilizável
 - [ ] #61 feat(imgproc): box blur por soma deslizante

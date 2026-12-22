@@ -46,6 +46,7 @@ Enum `Stage` (um `SystemSet`): `Input`, `PreProcess`, `Process`, `PostProcess`, 
 
 | Componente | Inserido por | Conteúdo |
 |---|---|---|
+| `GaussianTag` | `gaussian_blur_system` | marcador |
 | `GrayscaleTag` | `grayscale_system` | marcador |
 | `SobelTag` | `sobel_system` | marcador |
 | `SobelMap` | `sobel_system` | `magnitude: Image<L8>` |
@@ -53,4 +54,4 @@ Enum `Stage` (um `SystemSet`): `Input`, `PreProcess`, `Process`, `PostProcess`, 
 
 ## Plugins
 
-`IoPlugin`, `FiltersPlugin`, `MlPlugin` — ver [Plugins](../conceitos/plugins.md).
+`IoPlugin`, `GaussianBlurPlugin`, `FiltersPlugin`, `MlPlugin` — ver [Plugins](../conceitos/plugins.md).
