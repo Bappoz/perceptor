@@ -8,6 +8,7 @@ Mudanças por milestone, da mais recente para a mais antiga.
 
 ## M4 — Filtros espaciais (em andamento)
 
+- `imgproc::separable`: `SeparableKernel` (pesos de linha e de coluna, `to_kernel`) e `correlate_separable`, que filtra em duas passadas 1D e em paralelo acima de 65 536 pixels. `correlate_separable_with` recebe o buffer intermediário, por exemplo de um `BufferPool`. Idêntico a `correlate2d` com pesos inteiros; 5× mais rápido em 3×3 e 65× em 15×15 numa imagem 640×480 ([#60](https://github.com/Bappoz/perceptor/issues/60)).
 - `imgproc::convolve`: `Kernel` (lados ímpares, âncora no centro, `from_rows` e `flipped`), `correlate2d` e `convolve2d` com `BorderMode`, sobre qualquer formato de `u8`, `u16` ou `f32`. O formato de saída é escolhido na chamada: inteiro arredonda e satura, `f32` guarda o sinal. É a referência escalar dos filtros lineares, conferida com o `filter2D` do OpenCV ([#59](https://github.com/Bappoz/perceptor/issues/59)).
 
 ## M3 — Cor e operações pontuais

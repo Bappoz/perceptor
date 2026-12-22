@@ -77,7 +77,7 @@ A escolha muda o resultado só na faixa de `largura/2` colunas e `altura/2` linh
 
 ## Custo
 
-`O(largura · altura · área do kernel)`, em uma thread, alocando uma linha estendida por linha do kernel. É proposital: esta é a versão simples e auditável. Um kernel separável (caixa, gaussiana, Sobel) custa `O(largura + altura)` do kernel por pixel no filtro separável, e o blur de caixa `O(1)` com soma deslizante — os dois chunks seguintes do [roadmap](../projeto/roadmap.md), verificados contra esta função.
+`O(largura · altura · área do kernel)`, em uma thread, alocando uma linha estendida por linha do kernel. É proposital: esta é a versão simples e auditável. Um kernel separável (caixa, gaussiana, Sobel) custa `O(largura + altura)` do kernel por pixel no [filtro separável](./filtro-separavel.mdx), verificado contra esta função. O blur de caixa `O(1)` com soma deslizante está no [roadmap](../projeto/roadmap.md).
 
 ## Limites
 

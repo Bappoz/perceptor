@@ -28,7 +28,8 @@
 //! uma tarefa rayon por faixa.
 
 use perceptor_core::{Image, ImageView, Result, Rgb8, L8};
-use rayon::prelude::*;
+
+use crate::parallel::for_each_strip;
 
 /// Bits de fração dos pesos em ponto fixo.
 const SHIFT: u32 = 15;
@@ -39,9 +40,6 @@ const HALF: u32 = 1 << (SHIFT - 1);
 ///
 /// Abaixo disso, acordar o pool do rayon custa mais do que a conversão.
 pub const PARALLEL_THRESHOLD: usize = 64 * 1024;
-/// Pixels por faixa no caminho paralelo: grande o bastante para o custo de
-/// agendar a tarefa não aparecer, pequeno o bastante para repartir o trabalho.
-const PIXELS_PER_STRIP: usize = 32 * 1024;
 
 /// Pesos de luminância: quanto cada canal contribui para o cinza.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
@@ -120,22 +118,11 @@ pub fn convert_to_gray_with(input: ImageView<'_, Rgb8>, weights: LumaWeights) ->
     let mut output = Image::<L8>::new(width, height)?;
     let fixed = weights.fixed();
 
-    if width * height < PARALLEL_THRESHOLD {
-        for (dst, src) in output.rows_mut().zip(input.rows()) {
-            gray_row(dst, src, fixed);
+    for_each_strip(&mut output.view_mut(), |y0, mut strip| {
+        for (dy, dst) in strip.rows_mut().enumerate() {
+            gray_row(dst, input.row(y0 + dy), fixed);
         }
-        return Ok(output);
-    }
-
-    let rows_per_strip = (PIXELS_PER_STRIP / width).max(1);
-    output
-        .view_mut()
-        .par_strips_mut(rows_per_strip)
-        .for_each(|(y0, mut strip)| {
-            for (dy, dst) in strip.rows_mut().enumerate() {
-                gray_row(dst, input.row(y0 + dy), fixed);
-            }
-        });
+    });
     Ok(output)
 }
 
