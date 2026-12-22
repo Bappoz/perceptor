@@ -22,3 +22,7 @@ harness = false
 
 [lints]
 workspace = true
+
+[[bench]]
+name = "separable"
+harness = false

@@ -155,6 +155,26 @@ pub fn convolve2d<P: Pixel, Q: Pixel>(input: ImageView<'_, P>, kernel: &Kernel, 
 
 `P::Subpixel` e `Q::Subpixel` são `u8`, `u16` ou `f32` (trait `Sample`). Lados ímpares, âncora no centro. `correlate2d` é o `filter2D` do OpenCV; `convolve2d` é a correlação com `kernel.flipped()`. A soma é feita em `f64` sobre os valores numéricos, sem reescalar: saída inteira arredonda e satura, saída `f32` não corta. Erros: `InvalidParameter` (lado par ou zero, quantidade de pesos errada, peso não finito, em `Kernel::new`), `ChannelMismatch` (saída com outro número de canais) e `Allocation`.
 
+## `separable`
+
+Guia: [Filtro separável](../guias/filtro-separavel.mdx).
+
+```rust
+pub struct SeparableKernel { /* pesos da linha e da coluna */ }
+impl SeparableKernel {
+    pub fn new(row: Vec<f32>, column: Vec<f32>) -> Result<SeparableKernel>
+    pub fn row(&self) -> &[f32]
+    pub fn column(&self) -> &[f32]
+    pub fn to_kernel(&self) -> Result<Kernel>
+}
+
+pub fn scratch_dimensions<P: Pixel>(input: ImageView<'_, P>) -> (usize, usize)
+pub fn correlate_separable<P: Pixel, Q: Pixel>(input: ImageView<'_, P>, kernel: &SeparableKernel, border: BorderMode<P>) -> Result<Image<Q>>
+pub fn correlate_separable_with<P: Pixel, Q: Pixel>(input: ImageView<'_, P>, kernel: &SeparableKernel, border: BorderMode<P>, scratch: ImageViewMut<'_, LF32>) -> Result<Image<Q>>
+```
+
+Mesma convenção de `correlate2d`, com a soma em `f32`. Erros: `InvalidParameter` (quantidade par ou zero de pesos, peso não finito, em `SeparableKernel::new`), `ChannelMismatch`, `ShapeMismatch` (`scratch` de outras dimensões) e `Allocation`.
+
 ## `convert`
 
 Guia: [Profundidade e normalização](../guias/profundidade-e-normalizacao.mdx).

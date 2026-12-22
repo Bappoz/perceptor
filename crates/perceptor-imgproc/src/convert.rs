@@ -46,6 +46,11 @@ pub trait Sample: Copy + sealed::Sealed {
     fn to_f64(self) -> f64;
     /// Volta ao tipo: arredonda e satura nos inteiros, estreita em `f32`.
     fn from_f64(value: f64) -> Self;
+    /// Valor numérico em `f32`, sem perda.
+    fn to_f32(self) -> f32;
+    /// Como [`Sample::from_f64`], sem passar por `f64::round`, que é uma
+    /// chamada de função em x86-64 básico e impede a vetorização.
+    fn from_f32(value: f32) -> Self;
 }
 
 // `as` de `f64` para inteiro satura nos extremos e leva `NaN` a 0.
@@ -58,6 +63,13 @@ impl Sample for u8 {
     fn from_f64(value: f64) -> Self {
         value.round() as u8
     }
+    fn to_f32(self) -> f32 {
+        f32::from(self)
+    }
+    fn from_f32(value: f32) -> Self {
+        // Em `f64` a soma é exata; negativos vão a 0 de qualquer jeito.
+        (f64::from(value) + 0.5) as u8
+    }
 }
 
 #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
@@ -69,6 +81,13 @@ impl Sample for u16 {
     fn from_f64(value: f64) -> Self {
         value.round() as u16
     }
+    fn to_f32(self) -> f32 {
+        f32::from(self)
+    }
+    fn from_f32(value: f32) -> Self {
+        // Em `f64` a soma é exata; negativos vão a 0 de qualquer jeito.
+        (f64::from(value) + 0.5) as u16
+    }
 }
 
 impl Sample for f32 {
@@ -79,6 +98,12 @@ impl Sample for f32 {
     #[allow(clippy::cast_possible_truncation)]
     fn from_f64(value: f64) -> Self {
         value as f32
+    }
+    fn to_f32(self) -> f32 {
+        self
+    }
+    fn from_f32(value: f32) -> Self {
+        value
     }
 }
 

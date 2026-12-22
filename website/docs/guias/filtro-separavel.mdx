@@ -1,0 +1,53 @@
+---
+title: Filtro separável
+---
+
+import CodeBlock from '@theme/CodeBlock';
+import Example from '!!raw-loader!@site/../examples/separable.rs';
+
+# Filtro separável
+
+Alguns kernels são o produto de uma coluna por uma linha. Caixa, gaussiana e Sobel são assim. Nesses casos dá para filtrar primeiro as linhas e depois as colunas, e o custo por pixel cai de `largura × altura` do kernel para `largura + altura`. `perceptor::imgproc::separable` faz isso.
+
+<CodeBlock language="rust" title="examples/separable.rs">{Example}</CodeBlock>
+
+```bash
+cargo run --example separable
+```
+
+## O kernel
+
+```rust
+let sobel_x = SeparableKernel::new(vec![-1.0, 0.0, 1.0], vec![1.0, 2.0, 1.0])?;
+```
+
+O primeiro vetor é aplicado na horizontal e o segundo na vertical. Cada um tem quantidade **ímpar** de pesos, com âncora no centro, e os dois podem ter tamanhos diferentes. `to_kernel()` devolve o `Kernel` 2D equivalente, útil para conferir se a separação está certa.
+
+Nem todo kernel é separável: o Laplaciano 3×3, por exemplo, não é. Para ele, use [`correlate2d`](./convolucao.mdx).
+
+## O buffer intermediário
+
+A primeira passada grava o resultado em um buffer `f32`, com uma posição por canal de cada pixel.
+
+| Função | Buffer |
+|---|---|
+| `correlate_separable` | aloca um a cada chamada |
+| `correlate_separable_with` | usa o que você passar, nas dimensões de `scratch_dimensions(view)` |
+
+Para um vídeo, pegue o buffer de um `BufferPool`: só o primeiro frame aloca. O conteúdo anterior não precisa ser limpo. Dimensões erradas dão `ShapeMismatch`.
+
+## Saída, bordas e precisão
+
+As convenções são as da [convolução 2D](./convolucao.mdx): é uma correlação (o kernel não gira), a saída inteira arredonda e satura, a saída `f32` guarda o sinal, e o `BorderMode` decide os vizinhos de fora.
+
+A conta é feita em `f32`, enquanto a referência usa `f64`. Com pesos inteiros pequenos sobre `u8` os dois resultados são idênticos. Com pesos fracionários, uma saída de 8 bits pode diferir em um nível.
+
+## Paralelismo
+
+Acima de 65 536 pixels, cada passada é dividida em faixas de linhas entre as threads do rayon. O resultado não depende da divisão. Os tempos estão em [Performance](../performance/index.md#filtro-separável).
+
+## Verificado
+
+- Igualdade **exata** com `correlate2d` em `LF32`, para imagens, pesos inteiros, tamanhos e bordas aleatórios (proptest).
+- No máximo um nível de diferença em `L8`, para pesos de blur aleatórios (proptest).
+- Mesmo resultado no caminho paralelo, com buffer sujo vindo do pool e em uma região de interesse.
