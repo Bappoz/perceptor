@@ -134,6 +134,18 @@ pub fn bitwise_not<P: Pixel>(a: ImageView<'_, P>, mask: Option<ImageView<'_, L8>
 
 `P::Subpixel` é `u8`, `u16` ou `f32` (trait `Arith`); as funções `bitwise_*` exigem `u8` ou `u16` (trait `Bits`). Máscara: liga onde `≠ 0`; fora dela, a saída é o primeiro operando. Erros: `ShapeMismatch` (operando ou máscara de outras dimensões) e `Allocation`.
 
+## `blur`
+
+Guia: [Suavização gaussiana](../guias/suavizacao-gaussiana.mdx).
+
+```rust
+pub fn gaussian_kernel(side: usize, sigma: f64) -> Result<SeparableKernel>
+pub fn binomial_kernel(side: usize) -> Result<SeparableKernel>
+pub fn gaussian_blur<P: Pixel>(input: ImageView<'_, P>, side: usize, sigma: f64, border: BorderMode<P>) -> Result<Image<P>>
+```
+
+Pesos que somam 1. Erros: `InvalidParameter` (`side` par ou zero, ou maior que 25 em `binomial_kernel`; `sigma` não positivo ou não finito) e `Allocation`.
+
 ## `convolve`
 
 Guia: [Convolução 2D](../guias/convolucao.mdx).

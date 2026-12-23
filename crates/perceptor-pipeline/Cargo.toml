@@ -25,6 +25,7 @@ tracing.workspace = true
 ctrlc = { workspace = true, optional = true }
 
 [dev-dependencies]
+perceptor-testkit.workspace = true
 tempfile.workspace = true
 
 [lints]

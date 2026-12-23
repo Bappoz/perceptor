@@ -69,6 +69,15 @@ O leitor abre `input_path` uma única vez e avisa o fim da fonte em `Sources`, o
 
 Os campos `enable_grayscale` e `enable_sobel` permitem escolher individualmente.
 
+### `GaussianBlurPlugin`
+
+| Construtor | Kernel |
+|---|---|
+| `GaussianBlurPlugin::default()` | 3×3, `[1, 2, 1] / 4` nos dois eixos |
+| `GaussianBlurPlugin::new(side, sigma)?` | gaussiana `side × side` de desvio padrão `sigma` |
+
+Suaviza frames `Rgb8` e `L8` em `Stage::PreProcess`, antes dos filtros de `Stage::Process`. Ver [Suavização gaussiana](../guias/suavizacao-gaussiana.mdx).
+
 ### `MlPlugin`
 
 Apenas a estrutura: registra um sistema que anexa uma `Prediction` vazia. O backend de inferência é o milestone M10.

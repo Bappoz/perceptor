@@ -1082,6 +1082,7 @@ dependencies = [
  "image",
  "perceptor-core",
  "perceptor-imgproc",
+ "perceptor-testkit",
  "tempfile",
  "tracing",
 ]

@@ -5,8 +5,9 @@
 //! |--------------------|----------------|----------------------------------|
 //! | `grayscale_system` | `Stage::Process` | RGB → Luminância (BT.601)        |
 //! | `sobel_system`     | `Stage::Process` | Detecção de bordas (Sobel 3×3)   |
+//! | `gaussian_blur_system` | `Stage::PreProcess` | Suavização gaussiana, pelo [`GaussianBlurPlugin`](gaussian::GaussianBlurPlugin) |
 //!
-//! Com os dois habilitados o Sobel é ordenado depois do grayscale e roda no mesmo tick.
+//! Com grayscale e Sobel habilitados o Sobel é ordenado depois do grayscale e roda no mesmo tick.
 //!
 //! # Adicionando filtros customizados
 //! Implemente uma função com assinatura de sistema ECS e registre-a:
@@ -14,6 +15,7 @@
 //! builder.add_system(Stage::Process, my_filter_system);
 //! ```
 
+pub mod gaussian;
 pub mod grayscale;
 pub mod sobel;
 
