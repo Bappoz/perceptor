@@ -9,6 +9,8 @@ just ci           # fmt-check → clippy -D warnings → test → rustdoc → bu
 just test -p perceptor-imgproc   # testes de uma crate
 just docs-build   # typecheck + build do site (falha em link quebrado)
 just bench -p perceptor-imgproc --bench grayscale   # criterion; registrar antes/depois no PR e em performance/index.md
+just wasm-test    # testes de core e imgproc dentro do WebAssembly (wasmtime)
+just wasm-build   # módulo da demo; rode antes de docs-dev para a demo funcionar
 just docs-dev     # site em modo dev
 ```
 Rodar `just ci` antes de concluir qualquer mudança; `just docs-build` se tocar `website/` ou `examples/`.
@@ -18,6 +20,7 @@ Rodar `just ci` antes de concluir qualquer mudança; `just docs-build` se tocar 
 - `crates/perceptor-imgproc` — kernels como funções puras. Não conhece ECS nem I/O.
 - `crates/perceptor-pipeline` — `Frame` (`FrameData`: uma `Image<P>` por formato, acesso por `as_image::<P>()`), stages, plugins e sistemas que chamam os kernels.
 - `crates/perceptor-testkit` — só testes (`publish = false`): padrões sintéticos, estratégias proptest, `assert_images_eq!`, golden PNG. `perceptor-core` não a usa (dependência circular duplicaria os tipos).
+- `crates/perceptor-wasm` — ponte `wasm-bindgen` dos kernels para o navegador (`publish = false`); alimenta a demo em `website/src/components/Demo`. `just wasm-build` gera `website/static/wasm` (fora do git).
 - `fuzz/` — alvos `cargo-fuzz` (fora do workspace, nightly); o corpo vive em `perceptor_testkit::fuzz`. `just fuzz <alvo> [segundos]`.
 - `src/` — fachada `perceptor` (re-exports + prelude). `examples/` — exemplos embutidos no site.
 - `website/docs/` — documentação; `ROADMAP.md` — plano, uma issue por chunk.

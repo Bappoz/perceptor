@@ -1,0 +1,53 @@
+---
+title: WebAssembly
+---
+
+# WebAssembly
+
+`perceptor-core` e `perceptor-imgproc` compilam para `wasm32` sem mudanças. A crate `perceptor-wasm` liga os kernels ao JavaScript, e a [demonstração](/demo) usa o resultado com imagens e câmera.
+
+## Gerar o módulo
+
+```bash
+rustup target add wasm32-unknown-unknown
+cargo install wasm-bindgen-cli --version 0.2.130
+just wasm-build
+```
+
+A saída fica em `website/static/wasm/`: um módulo JavaScript, os tipos TypeScript e o `.wasm`, de cerca de 70 KB com gzip. A versão do `wasm-bindgen-cli` precisa ser a mesma da dependência no `Cargo.toml`.
+
+## Usar em uma página
+
+```js
+import init, {canny} from './wasm/perceptor_wasm.js';
+
+await init();
+const {data, width, height} = context.getImageData(0, 0, canvas.width, canvas.height);
+const edges = canny(data, width, height, 1.4, 40, 110);
+context.putImageData(new ImageData(new Uint8ClampedArray(edges), width, height), 0, 0);
+```
+
+Toda função recebe `(rgba, width, height, ...parâmetros)` e devolve os bytes RGBA do resultado, opacos e no mesmo tamanho.
+
+| Função | Parâmetros |
+|---|---|
+| `grayscale` | nenhum |
+| `gaussianBlur` | `sigma` |
+| `sobel` | nenhum |
+| `canny` | `sigma`, `low`, `high` |
+| `adaptiveThreshold` | `block` (ímpar), `offset` |
+| `clahe` | `clipLimit`, `tiles` |
+| `colorPop` | `hue` (graus), `tolerance` (graus), `minSaturation` (0 a 255) |
+
+Um parâmetro inválido lança um `Error` com a mensagem do Rust.
+
+## Threads e SIMD
+
+O alvo não tem threads, então os kernels rodam na que chamou e o caminho paralelo do rayon não é usado. Em uma página, chame de um *web worker*, como faz `website/static/demo/worker.js`.
+
+O módulo usa as instruções SIMD de 128 bits do WebAssembly, disponíveis nos navegadores atuais. Para um navegador sem elas, compile sem o `RUSTFLAGS` da receita: em um quadro de 640×480 o desfoque passa de 5,7 para 11,6 ms e o Canny de 4,3 para 7,3 ms (Node 26, Core Ultra X7 358H). Os outros filtros ficam quase iguais.
+
+## Verificado
+
+- `just wasm-test` roda os testes de `perceptor-core` e `perceptor-imgproc` dentro do WebAssembly, com o wasmtime, também no CI. Ficam de fora só os que exigem threads, um `usize` de 64 bits ou a captura de um pânico.
+- `just wasm-build` termina com um teste do módulo gerado, chamado do JavaScript.

@@ -48,3 +48,6 @@ __pycache__/
 .env.local
 
 .claude
+
+# Módulo WebAssembly gerado por `just wasm-build`
+/website/static/wasm/

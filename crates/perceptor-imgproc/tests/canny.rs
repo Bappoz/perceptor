@@ -139,6 +139,7 @@ fn golden_scene() {
 }
 
 #[test]
+#[cfg_attr(target_family = "wasm", ignore = "o alvo não tem threads")]
 fn the_parallel_path_is_deterministic_and_matches_a_single_thread() {
     // Acima do limiar de paralelismo, com muitas ligações entre as faixas.
     let image = gaussian_blur(
