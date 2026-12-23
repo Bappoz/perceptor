@@ -49,6 +49,17 @@ A entrada é uma visão: aceita uma imagem inteira (`image.view()`) ou um recort
 
 O formato faz parte do tipo, então entrada com formato errado é erro de compilação. O único erro em runtime é `Allocation`, se a saída não puder ser alocada.
 
+## `canny`
+
+Guia: [Bordas com Canny](../guias/canny.mdx).
+
+```rust
+pub fn canny(input: ImageView<'_, L8>, low: f32, high: f32) -> Result<Image<L8>>
+pub fn canny_from_gradients(dx: ImageView<'_, LF32>, dy: ImageView<'_, LF32>, low: f32, high: f32) -> Result<Image<L8>>
+```
+
+Saída `255`/`0`. Limiares na escala do Sobel 3×3, norma euclidiana, comparação estrita. Erros: `InvalidParameter` (limiar negativo ou não finito, `low > high`), `ShapeMismatch` (`dx` e `dy` de dimensões diferentes) e `Allocation`.
+
 ## `channels`
 
 Conversões de layout de canais; nenhuma faz conta com os valores. Guia: [Cor e canais](../guias/cor-e-canais.mdx).

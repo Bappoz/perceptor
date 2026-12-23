@@ -9,6 +9,7 @@
 pub mod adaptive;
 pub mod arith;
 pub mod blur;
+pub mod canny;
 pub mod channels;
 pub mod clahe;
 pub mod convert;
