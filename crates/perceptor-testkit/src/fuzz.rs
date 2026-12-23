@@ -62,7 +62,7 @@ impl<'a> Input<'a> {
             2 => usize::MAX,
             3 => usize::MAX / 2,
             4 => usize::MAX / 2 + 1,
-            5 => 1 << 32,
+            5 => 1 << (usize::BITS / 2),
             _ => self.small(40),
         }
     }

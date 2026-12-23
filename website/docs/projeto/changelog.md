@@ -6,6 +6,10 @@ title: Changelog
 
 Mudanças por milestone, da mais recente para a mais antiga.
 
+## M13 — Ecossistema (em andamento)
+
+- `perceptor-wasm`: os kernels no navegador, por `wasm-bindgen`, e a [demonstração](/demo) com imagens próprias e câmera. `just wasm-test` roda os testes de `perceptor-core` e `perceptor-imgproc` dentro do WebAssembly, também no CI ([#142](https://github.com/Bappoz/perceptor/issues/142)).
+
 ## M4 — Filtros espaciais (em andamento)
 
 - `imgproc::canny`: `canny(view, low, high)` devolve bordas de um pixel em uma máscara `L8`, com supressão de não-máximos e histerese; `canny_from_gradients` parte de gradientes prontos. Mesmo resultado do `cv2.Canny` com `L2gradient=True`, com qualquer número de threads ([#66](https://github.com/Bappoz/perceptor/issues/66)).

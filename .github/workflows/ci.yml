@@ -53,6 +53,20 @@ jobs:
           tool: just
       - run: just test
 
+  wasm:
+    name: WebAssembly
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip1
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: just,wasmtime
+      - run: just wasm-test
+
   doc:
     name: Rustdoc
     runs-on: ubuntu-latest

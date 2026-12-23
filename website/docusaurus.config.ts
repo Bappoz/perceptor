@@ -64,6 +64,7 @@ const config: Config = {
       },
       items: [
         {type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Documentação'},
+        {to: '/demo', label: 'Demonstração', position: 'left'},
         {to: '/docs/referencia', label: 'Referência', position: 'left'},
         {to: '/docs/projeto/roadmap', label: 'Roadmap', position: 'left'},
         {href: 'https://bappoz.github.io/perceptor/api/perceptor/', label: 'API (rustdoc)', position: 'right'},

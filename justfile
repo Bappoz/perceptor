@@ -49,6 +49,17 @@ miri *args:
 fuzz target seconds="60":
     cd fuzz && cargo +nightly fuzz run {{target}} -- -max_total_time={{seconds}}
 
+# Testes de core e imgproc dentro do WebAssembly (requer wasmtime e o alvo wasm32-wasip1)
+wasm-test *args:
+    CARGO_TARGET_WASM32_WASIP1_RUNNER="wasmtime run --dir={{justfile_directory()}}" \
+        cargo test --release --target wasm32-wasip1 -p perceptor-core -p perceptor-imgproc --tests {{ args }}
+
+# Módulo WebAssembly da demo em website/static/wasm (requer wasm-bindgen-cli 0.2.130 e node)
+wasm-build:
+    RUSTFLAGS="-C target-feature=+simd128" cargo build --release --target wasm32-unknown-unknown -p perceptor-wasm
+    wasm-bindgen --target web --out-dir website/static/wasm target/wasm32-unknown-unknown/release/perceptor_wasm.wasm
+    node crates/perceptor-wasm/tests/smoke.mjs website/static/wasm
+
 # Benchmarks criterion
 bench *args:
     cargo bench --workspace {{ args }}

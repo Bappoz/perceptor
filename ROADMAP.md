@@ -224,6 +224,6 @@ Bindings, publicação, plataformas alvo.
 - [ ] #139 docs: galeria de exemplos em examples/
 - [ ] #140 chore(release): publicação no crates.io, docs.rs e automação de release
 - [ ] #141 docs: versionamento da documentação e tradução EN
-- [ ] #142 feat(wasm): alvo WebAssembly e demo no site
+- [x] #142 feat(wasm): alvo WebAssembly e demo no site
 - [ ] #143 feat(core): suporte a no_std + alloc
 - [ ] #144 ci: cross-compilação aarch64 (Raspberry Pi / Jetson) com testes NEON

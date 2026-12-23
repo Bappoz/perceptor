@@ -40,8 +40,8 @@ export default function Home(): ReactNode {
           <Link className="button button--primary button--lg" to="/docs/primeiros-passos/instalacao">
             Primeiros passos
           </Link>
-          <Link className="button button--secondary button--lg" to="/docs/conceitos/arquitetura">
-            Arquitetura
+          <Link className="button button--secondary button--lg" to="/demo">
+            Testar no navegador
           </Link>
         </div>
       </header>

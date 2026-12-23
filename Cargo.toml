@@ -35,10 +35,13 @@ thiserror = "2.0"
 tracing = "0.1"
 # Tratador de Ctrl-C/SIGINT portável (a std não expõe sinais)
 ctrlc = "3.5"
+# Ponte com o JavaScript, só em `perceptor-wasm`; fixa porque o gerador de
+# bindings (`wasm-bindgen-cli`) exige exatamente a mesma versão
+wasm-bindgen = "=0.2.130"
 # Benchmarks estatísticos; sem plotters/rayon, que só servem aos relatórios HTML
 criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
 # Testes de propriedade
-proptest = "1.11"
+proptest = { version = "1.11", default-features = false, features = ["std", "bit-set"] }
 # Diretórios temporários em testes
 tempfile = "3"
 

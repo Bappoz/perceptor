@@ -7,6 +7,7 @@ on:
     paths:
       - website/**
       - examples/**
+      - crates/perceptor-wasm/**
       - .github/workflows/docs.yml
 
 concurrency:
@@ -30,14 +31,18 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: just
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.130
+      - run: just wasm-build
       - run: just docs-install
       - run: just docs-build
 
       # A referência de API (rustdoc) é publicada em /api junto do site.
-      - uses: dtolnay/rust-toolchain@stable
-        if: github.event_name == 'push'
-      - uses: Swatinem/rust-cache@v2
-        if: github.event_name == 'push'
       - name: Build rustdoc into /api
         if: github.event_name == 'push'
         run: |

@@ -1,0 +1,23 @@
+[package]
+name = "perceptor-wasm"
+description = "WebAssembly bindings for the perceptor image processing kernels"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+perceptor-core.workspace = true
+perceptor-imgproc.workspace = true
+wasm-bindgen.workspace = true
+
+[dev-dependencies]
+perceptor-testkit.workspace = true
+
+[lints]
+workspace = true

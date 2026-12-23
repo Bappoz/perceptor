@@ -1,0 +1,22 @@
+.page {
+  padding-block: 2.5rem 3.5rem;
+}
+
+.page h1 {
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 42rem;
+  margin-bottom: 1.75rem;
+  font-size: 1.1rem;
+}
+
+.credits {
+  max-width: 48rem;
+  margin: 2.5rem 0 0;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.88rem;
+}

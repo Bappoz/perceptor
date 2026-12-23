@@ -444,6 +444,7 @@ mod tests {
     #[test]
     // O interpretador aborta com "resource exhaustion" em vez de devolver falha ao alocador.
     #[cfg_attr(miri, ignore)]
+    #[cfg(target_pointer_width = "64")] // 2^62 não cabe em um `usize` de 32 bits
     fn allocation_failure_is_an_error_not_an_abort() {
         // 2^62 bytes: não estoura usize, mas nenhum alocador atende.
         assert!(matches!(
