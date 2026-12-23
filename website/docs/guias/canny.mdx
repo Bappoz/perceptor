@@ -1,0 +1,60 @@
+---
+title: Bordas com Canny
+---
+
+import CodeBlock from '@theme/CodeBlock';
+import Example from '!!raw-loader!@site/../examples/canny.rs';
+
+# Bordas com Canny
+
+O Sobel responde quanto a imagem muda em cada ponto, e uma borda sai como uma faixa larga e acinzentada. O Canny transforma isso em **linhas de um pixel**: `255` na borda, `0` fora dela.
+
+<CodeBlock language="rust" title="examples/canny.rs">{Example}</CodeBlock>
+
+```bash
+cargo run --example canny
+```
+
+## Como funciona
+
+1. **Gradiente.** Sobel 3×3 em X e Y, com borda replicada.
+2. **Afinamento.** Cada pixel é comparado com os dois vizinhos na direção em que a imagem muda. Só fica quem tem a maior magnitude.
+3. **Histerese.** Magnitude acima de `high` é borda. Entre `low` e `high`, só se estiver ligada a uma borda, em qualquer das 8 direções.
+
+A histerese é o que mantém uma linha inteira quando o contraste cai no meio dela, sem deixar entrar ruído solto.
+
+## Escolhendo os limiares
+
+Eles estão na escala do Sobel 3×3 com norma euclidiana: um degrau reto de `d` níveis tem magnitude `4·d`. Para pegar degraus de 25 níveis ou mais, `high` fica perto de `100`; `low` costuma ser de um terço à metade disso.
+
+| Sintoma | Ajuste |
+|---|---|
+| textura e ruído viram borda | aumente o `σ` do blur ou o `high` |
+| linhas interrompidas | diminua o `low` |
+| bordas fracas somem | diminua o `high` |
+
+O blur **não** está incluído. Aplique a [suavização gaussiana](./suavizacao-gaussiana.mdx) antes.
+
+Limiar negativo ou não finito, ou `low > high`, dá `InvalidParameter`.
+
+## Gradientes prontos
+
+`canny_from_gradients(dx, dy, low, high)` recebe duas `Image<LF32>` já calculadas, por exemplo com outro operador no [filtro separável](./filtro-separavel.mdx). `dx` cresce para a direita, `dy` para baixo, e os limiares ficam na escala deles. Um gradiente `NaN` nunca é borda.
+
+## Paralelismo
+
+O gradiente e o afinamento dividem imagens grandes entre as threads do rayon. A histerese roda em uma só. O resultado é o mesmo com qualquer número de threads. Os tempos estão em [Performance](../performance/index.md#canny).
+
+## Limites
+
+- Entrada em `L8`. Para cor, converta para cinza ou calcule os gradientes por fora.
+- A direção é arredondada para quatro opções, sem interpolar entre vizinhos.
+- Só o Sobel 3×3 embutido; outro operador entra por `canny_from_gradients`.
+- Ainda não há um plugin de pipeline pronto. Use [`add_op`](./kernels-como-sistemas.mdx) com uma closure.
+
+## Verificado
+
+- Igual ao `cv2.Canny` do OpenCV 5.1.0 com `L2gradient=True`: a cena 40×24 dos testes, e uma imagem de ruído suavizado de 400×300, comparada fora do CI, com 0 pixels diferentes em 120 000.
+- O contorno de um quadrado tem um pixel de espessura.
+- Uma borda fraca ligada a uma forte fica; a isolada sai. Diminuir `low` só acrescenta bordas (proptest).
+- Mesmo resultado com 1 e com 8 threads, em execuções repetidas.

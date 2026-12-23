@@ -55,6 +55,21 @@ A coluna de uma thread (`RAYON_NUM_THREADS=1`) é a que isola o ganho do algorit
 just bench -p perceptor-imgproc --bench separable
 ```
 
+### Canny
+
+`canny` com limiares 40 e 90 sobre ruído suavizado (`σ` 1,5), em que 28% dos pixels são borda, o caso ruim da histerese. Tempo mediano por imagem ([#66](https://github.com/Bappoz/perceptor/issues/66)), na mesma máquina do filtro separável:
+
+| Imagem | 1 thread | 16 threads | OpenCV 5.1.0, 1 thread | OpenCV 5.1.0, 16 threads |
+|---|---|---|---|---|
+| 640×480 | 7,5 ms | 3,5 ms | 2,9 ms | 0,5 ms |
+| 1920×1080 | 46 ms | 29 ms | 20 ms | 3,6 ms |
+
+O OpenCV é cerca de 2,5 vezes mais rápido em uma thread e de 6 a 8 vezes com 16. Ele usa SIMD e também paraleliza a histerese; a daqui roda em uma thread só. A medição do OpenCV é por Python, em outra amostra do mesmo tipo de ruído.
+
+```bash
+just bench -p perceptor-imgproc --bench canny
+```
+
 ## O que será medido
 
 | Medida | Issue |

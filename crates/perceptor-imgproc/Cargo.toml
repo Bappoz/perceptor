@@ -20,9 +20,13 @@ proptest.workspace = true
 name = "grayscale"
 harness = false
 
-[lints]
-workspace = true
+[[bench]]
+name = "canny"
+harness = false
 
 [[bench]]
 name = "separable"
 harness = false
+
+[lints]
+workspace = true

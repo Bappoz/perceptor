@@ -101,7 +101,7 @@ Convolução, blur, gradientes, bordas, morfologia.
 - [ ] #63 feat(imgproc): filtro de mediana (3×3 por rede de ordenação, k×k por histograma)
 - [ ] #64 feat(imgproc): filtro bilateral
 - [ ] #65 feat(imgproc): Laplaciano e LoG
-- [ ] #66 feat(imgproc): detector de bordas Canny
+- [x] #66 feat(imgproc): detector de bordas Canny
 - [ ] #67 feat(imgproc): morfologia — erode, dilate, open, close, gradient, top-hat
 - [ ] #68 feat(imgproc): imagem integral (soma e soma de quadrados)
 
